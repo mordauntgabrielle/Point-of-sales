@@ -1,1 +1,1 @@
-from .sale import Sale
+from .sales import Sale

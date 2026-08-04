@@ -1,15 +1,26 @@
 from fastapi import FastAPI
 from database import Base, engine
 
-from routers.products_router import router as product_router
-from routers.users_router import router as user_router
-from routers.customers_routers import router as customer_router
-from routers.categories_routers import router as category_router
-from routers.suppliers_router import router as supplier_router
-from routers.sales_router import router as sale_router
-from routers.sale_items_router import router as sale_item_router
-from routers.payments_routers import router as payment_router
-from routers.receipts_router import router as receipt_router
+ 
+from app.model.products import Product
+from app.model.users import User
+from app.model.customers import Customer
+from app.model.categories import Category
+from app.model.suppliers import Supplier
+from app.model.sales import Sale
+from app.model.sale_items import SaleItem
+from app.model.payments import Payment
+from app.model.receipts import Receipt
+
+from app.routers.products import router as product_router
+from app.routers.users import router as user_router
+from app.routers.customers import router as customer_router
+from app.routers.categories import router as category_router
+from app.routers.suppliers import router as supplier_router
+from app.routers.sales import router as sale_router
+from app.routers.sale_items import router as sale_item_router
+from app.routers.payments import router as payment_router
+from app.routers.receipts import router as receipt_router
 
 Base.metadata.create_all(bind=engine)
 
