@@ -8,8 +8,13 @@ class UserBase(BaseModel):
     role: str
     is_active: bool
 
-class UserCreate(UserBase):
-    pass
+class UserCreate(BaseModel):
+    username: str
+    password: str
+    first_name: str = "User"
+    last_name: str = "Default"
+    role: str = "customer"
+    is_active: bool = True
 
 class UserUpdate(BaseModel):
     username: str | None = None

@@ -1,3 +1,5 @@
+from sqlalchemy import Boolean, Column, Integer, String
+
 from sqlalchemy import(
     Column,
     Integer,
@@ -6,6 +8,7 @@ from sqlalchemy import(
 )
 
 from app.database import Base
+
 class User(Base):
     __tablename__="users"
 

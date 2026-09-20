@@ -8,6 +8,12 @@ class UserRepository:
     def get(self, db: Session, id: int):
         return db.get(User, id)
 
+    def get_by_id(self, db: Session, id: int):
+        return db.query(User).filter(User.user_id == id).first()
+
+    def get_by_username(self, db: Session, username: str):
+        return db.query(User).filter(User.username == username).first()
+
     def get_all(self, db: Session):
         users = db.query(User).all()
         return users

@@ -2,10 +2,15 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from typing import List
 from app.database import get_db
+from app.dependencies import get_current_user
 from app.services.products import ProductService
 from app.schemas.products import ProductCreate, ProductUpdate, ProductResponse
 
-router = APIRouter(prefix="/products", tags=["Products"])
+router = APIRouter(
+    prefix="/products",
+    tags=["Products"],
+    dependencies=[Depends(get_current_user)],
+)
 
 def get_srv(db: Session = Depends(get_db)): 
     return ProductService(db)

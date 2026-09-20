@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from database import Base, engine
+from app.database import Base, engine
 
  
 from app.model.products import Product
@@ -12,6 +12,7 @@ from app.model.sale_items import SaleItem
 from app.model.payments import Payment
 from app.model.receipts import Receipt
 
+from app.routers.auth import router as auth_router
 from app.routers.products import router as product_router
 from app.routers.users import router as user_router
 from app.routers.customers import router as customer_router
@@ -26,6 +27,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="pos Api")
 
+app.include_router(auth_router)
 app.include_router(product_router)
 app.include_router(user_router)
 app.include_router(customer_router)
